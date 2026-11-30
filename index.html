@@ -266,6 +266,31 @@ a{color:inherit}
 }
 
 h1,h2,h3,h4,b{font-weight:800}.gate h1{font-weight:800;line-height:1.3}.kpi b,.pstats b,.prof h2{font-weight:800}.nav a{font-weight:400}.btn{font-weight:700}
+
+/* تحسينات الشكل */
+body{background:radial-gradient(1200px 500px at 100% -10%,#E3F3EF 0,transparent 60%),radial-gradient(900px 400px at -10% 110%,#FBF1DF 0,transparent 55%),#F7FAF9;background-attachment:fixed}
+.card,.kpi,.tc,.doc,.ann,.ti{border-radius:18px;box-shadow:0 1px 2px rgba(30,111,104,.04),0 10px 30px rgba(30,111,104,.05)}
+.kpi{display:grid;grid-template-columns:1fr auto;grid-template-areas:"b i" "s i";align-items:center;padding:18px 20px}
+.kpi>b{grid-area:b}.kpi>span:not(.ki){grid-area:s}
+.ki{grid-area:i;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 13%,#fff)}
+.ki svg{width:24px;height:24px}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#1E6F68 0%,#2E9387 60%,#4BA99B 100%);color:#fff;border-radius:22px;padding:22px 26px;margin-bottom:16px;position:relative;overflow:hidden}
+.hello::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);left:-60px;top:-120px}
+.hello::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid rgba(232,205,147,.5);left:120px;bottom:-90px}
+.hello small{color:#D8F0EA;font-size:14px}.hello h2{margin:2px 0;font-size:26px;font-weight:800}.hello p{margin:0;color:#E6F6F2;max-width:52ch}
+.hello .av{width:56px;height:56px;font-size:19px;border:3px solid #E8CD93}
+.hello blockquote{margin:0;position:relative;z-index:1;font-size:clamp(18px,2vw,24px);font-weight:800;color:#F3DDAE;background:rgba(255,255,255,.1);border:1px solid rgba(232,205,147,.4);border-radius:16px;padding:10px 20px}
+.gate h1{max-width:none}
+.gate .lede{font-size:18px;color:var(--ink);font-weight:700;margin:0 0 10px}
+.gate-art{position:relative;height:190px;margin:18px 0 0;max-width:420px}
+.ga{position:absolute;background:#fff;border:1px solid #E3ECEA;border-radius:16px;padding:12px 14px;width:240px;box-shadow:0 16px 40px rgba(30,111,104,.12);display:flex;flex-direction:column;gap:6px}
+.ga b{color:var(--ink);font-size:14px}.ga i{display:block;height:6px;border-radius:6px;background:#E6F3F0;width:90%}.ga i.s{width:60%}
+.ga .chip{align-self:flex-start}
+.c1{right:0;top:0;transform:rotate(-3deg)}.c2{right:150px;top:46px;transform:rotate(2deg)}.c3{right:40px;top:110px;transform:rotate(-1deg)}
+@media (prefers-reduced-motion:no-preference){.ga{animation:flt 6s ease-in-out infinite}.c2{animation-delay:-2s}.c3{animation-delay:-4s}@keyframes flt{50%{translate:0 -6px}}}
+.msg.typing{display:flex;gap:4px;padding:12px 14px}.msg.typing i{width:7px;height:7px;border-radius:50%;background:#9FB8B2;animation:tp 1s infinite}.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}@keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+.fld>span{display:flex;align-items:center}
+@media (max-width:980px){.hello{padding:18px}.hello h2{font-size:21px}.gate-art{display:none}.kpi{padding:14px}.ki{width:40px;height:40px}}
 </style></head><body><script>/* ===== بَصْمَة ===== */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -290,6 +315,9 @@ const I = {
   crown: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   teach: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>',
   guide: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+  teach2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>',
+  crown2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.8L12 16.5l-1.8-5.7L4.5 9l5.7-1.4z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z" opacity=".8"/></svg>',
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>'
 };
 const MARK = (s = 46) => `<svg class="mark" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#B98E4F"/><rect x="11" y="27" width="6" height="10" rx="2" fill="#fff"/><rect x="21" y="20" width="6" height="17" rx="2" fill="#fff"/><rect x="31" y="12" width="6" height="25" rx="2" fill="#fff"/><circle cx="34" cy="8.5" r="2.6" fill="#1E6F68"/></svg>`;
@@ -403,7 +431,7 @@ function render() {
     <div class="side-foot"><div class="who">${av(user)}<div><b>${esc(user.name)}</b><small>${esc(user.role)}</small></div></div><button class="lnk" id="sw">تبديل الدور</button><div class="sig">تصميم: Research by Eman</div></div></aside>
     <main class="main"><header class="top"><div><h1 class="disp">${TITLES[v]}</h1><div class="sub">${hijFull(Date.now())}</div></div><span class="sp"></span><button class="ib" id="bell" aria-label="التنبيهات">${I.bell}${un ? `<span class="dot">${un}</span>` : ''}</button></header><div class="page" id="pg"></div></main></div>
     <nav class="bnav">${NAV[S.role].map(([k, t, ic]) => `<a href="#${k}" class="${k === v ? 'on' : ''}">${I[ic]}<span>${t.split(' ')[0]}</span>${cnt(k) ? `<span class="cnt">${cnt(k)}</span>` : ''}</a>`).join('')}<a href="#" id="sw2">${I.out}<span>الدور</span></a></nav>
-    <button class="gfab" id="gfab" aria-label="المرشد"><span class="gm">${I.guide}</span><b>المرشد</b></button><div id="printArea"></div>`;
+    <button class="gfab" id="gfab" aria-label="المرشد"><span class="gm">${I.spark}</span><b>المرشد الذكي</b></button><div id="printArea"></div>`;
   $('#sw').onclick = $('#sw2').onclick = e => { e.preventDefault(); S.role = null; saveS(); location.hash = ''; render(); };
   $('#bell').onclick = bell; $('#gfab').onclick = guide;
   VIEWS[v]($('#pg'));
@@ -414,10 +442,10 @@ addEventListener('hashchange', render);
 /* ---------- البوابة ---------- */
 function gate() {
   document.body.innerHTML = `<div class="gate"><section class="gate-l"><div class="brand">${MARK()}<div><b>بَصْمَة</b><small>منصة إنجازات المعلمات</small></div></div>
-   <h1>متابعة إنجازات المعلمات في مكان واحد</h1>
+   <h1>الإنجاز يُرى<br>حين يُوثَّق</h1><p class="lede">منصة لمتابعة إنجازات المعلمات في مكان واحد.</p>
    <p>ترفع المعلمة إنجازاتها وشواهدها، وتقيّمها المديرة وتكتب ملاحظاتها، وتنشر الإدارة الإعلانات والأدلة والنشرات. وتصل التنبيهات إلى البريد والجوال.</p>
    <div class="gate-feat"><span>ملف الإنجاز</span><span>التقييم والملاحظات</span><span>التنبيهات</span><span>الإعلانات</span><span>الأدلة والنشرات</span><span>المرشد</span></div>
-   <div class="gate-sig">تصميم: Research by Eman</div></section>
+   <div class="gate-art" aria-hidden="true"><div class="ga c1"><span class="chip lv4">متميز</span><b>مبادرة نادي القراءة</b><i></i><i class="s"></i></div><div class="ga c2"><span class="chip lv3">متقدم</span><b>درس تطبيقي بالمحطات</b><i></i><i class="s"></i></div><div class="ga c3"><span class="chip pend">جديد</span><b>دورة التقويم البنائي</b><i></i><i class="s"></i></div></div><div class="gate-sig">تصميم: Research by Eman</div></section>
    <section class="gate-r"><h2>الدخول</h2><p>اختاري نوع الحساب.</p>
    <button class="rolec p" data-r="p"><span class="ri">${I.crown}</span><span><b>المديرة</b><small>متابعة الإنجازات وتقييمها، والإعلانات</small></span><span class="go">←</span></button>
    <button class="rolec" data-r="t"><span class="ri">${I.teach}</span><span><b>المعلمة</b><small>رفع الإنجازات، ومتابعة التقييم، وطباعة ملف الإنجاز</small></span><span class="go">←</span></button>
@@ -426,6 +454,9 @@ function gate() {
   $$('.rolec').forEach(b => b.onclick = () => { S.role = b.dataset.r; S.tid = +$('#tsel').value; saveS(); location.hash = NAV[S.role][0][0]; render(); });
 }
 
+const greet = () => new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
+const hello = (name, line) => `<section class="hello"><div><small>${greet()}</small><h2>${name}</h2><p>${line}</p></div><blockquote>«الإنجاز يُرى حين يُوثَّق»</blockquote></section>`;
+const KI = (ic, c) => `<span class="ki" style="--k:${c}">${I[ic]}</span>`;
 /* ---------- لوحة المديرة ---------- */
 const VIEWS = {};
 VIEWS.dash = pg => {
@@ -433,7 +464,7 @@ VIEWS.dash = pg => {
   const none = D.T.filter(t => !ofT(t.id).length), max = Math.max(...D.T.map(t => ofT(t.id).length), 1);
   const lastAnn = [...D.N].sort((a, b) => b.at - a.at)[0];
   const feed = [...D.A].sort((a, b) => Math.max(b.at, b.rt) - Math.max(a.at, a.rt)).slice(0, 6).map(a => a.lv && a.rt > a.at ? [`قيّمتِ «${a.title}» لـ${T(a.tid).name}`, a.rt] : [`${T(a.tid).name} رفعت «${a.title}»`, a.at]);
-  pg.innerHTML = `<div class="kpis"><div class="kpi hl"><b>${pend.length}</b><span>بانتظار التقييم</span></div><div class="kpi"><b>${month}</b><span>إنجازات آخر 30 يومًا</span></div><div class="kpi"><b>${D.T.length - none.length}<small style="font-size:18px;color:var(--mut)"> / ${D.T.length}</small></b><span>معلمة رفعت إنجازات</span></div><div class="kpi"><b>${avg(D.A).toFixed(1)}</b><span>متوسط التقييم من 4</span></div></div>
+  pg.innerHTML = `${hello(PRN.name, `بانتظار تقييمكِ ${pend.length} إنجازات، ولم ترفع ${none.length} من المعلمات إنجازًا بعد.`)}<div class="kpis"><div class="kpi">${KI('star','#C9A15A')}<b>${pend.length}</b><span>بانتظار التقييم</span></div><div class="kpi">${KI('file','#1E6F68')}<b>${month}</b><span>إنجازات آخر 30 يومًا</span></div><div class="kpi">${KI('users','#6C63B5')}<b>${D.T.length - none.length}<small style="font-size:18px;color:var(--mut)"> / ${D.T.length}</small></b><span>معلمة رفعت إنجازات</span></div><div class="kpi">${KI('dash','#D0745A')}<b>${avg(D.A).toFixed(1)}</b><span>متوسط التقييم من 4</span></div></div>
    <div class="cols"><div class="grid">
     <div class="card"><h3>${I.star.replace('<svg', '<svg width="18" height="18"')} بانتظار تقييمك<a class="x lnk" href="#review">عرض الكل</a></h3>${pend.length ? pend.slice(0, 5).map(qRow).join('') : '<div class="empty">لا توجد إنجازات بانتظار التقييم.</div>'}</div>
     <div class="card"><h3>خريطة المعلمات<span class="x muted">حسب عدد الإنجازات</span></h3><div class="tmap">${D.T.map(t => { const n = ofT(t.id).length; return `<button class="tm ${n ? '' : 'none'}" data-t="${t.id}" title="${t.name}">${av(t)}<b>${t.name.split(' ')[0]}</b><i><span style="width:${n / max * 100}%"></span></i></button>`; }).join('')}</div><div class="legend"><span>طول الشريط = عدد الإنجازات</span><span class="n">لم ترفع إنجازًا بعد (${none.length})</span></div>${none.length ? `<button class="btn gh sm" id="remind" style="margin-top:10px">تذكير من لم يرفعن إنجازًا</button>` : ''}</div>
@@ -460,10 +491,11 @@ function evalModal(id) {
   const m = modal('تقييم إنجاز', `<div class="tc-h" style="margin-bottom:12px">${av(t)}<div><b>${t.name}</b><small>${t.subj}</small></div></div>
     <div class="dview"><h4>${esc(a.title)}</h4>${catChip(a.cat)} <span class="muted" style="font-size:13px">رُفع ${ago(a.at)}</span><p style="margin:8px 0">${esc(a.desc)}</p>${a.file ? `<span class="att">${I.clip} ${esc(a.file)}</span>` : ''}</div>
     <div class="fld" style="margin-top:14px"><span>مستوى الإنجاز</span><div class="rub">${[4, 3, 2, 1].map(l => `<label><input type="radio" name="lv" value="${l}" ${a.lv === l ? 'checked' : ''}>${LV[l][0]}</label>`).join('')}</div></div>
-    <label class="fld"><span>ملاحظات المديرة</span><div class="qp">${FBQ.map(f => `<button type="button">${f}</button>`).join('')}</div><textarea id="fb" placeholder="اكتبي ملاحظاتكِ">${esc(a.fb)}</textarea></label>
+    <label class="fld"><span>ملاحظات المديرة <button type="button" class="btn sm br" id="sug" style="margin-inline-start:8px">${I.spark.replace('width="22" height="22"','width="14" height="14"')} اقتراح ملاحظة</button></span><div class="qp">${FBQ.map(f => `<button type="button">${f}</button>`).join('')}</div><textarea id="fb" placeholder="اكتبي ملاحظاتكِ">${esc(a.fb)}</textarea></label>
     <p class="muted" style="font-size:13px;margin:0">${I.mail} يصل التقييم إلى المعلمة في المنصة وعلى بريدها وجوالها.</p>`,
     `<button class="btn gh" data-c>إلغاء</button><button class="btn br" id="send">حفظ التقييم</button>`);
   $$('.qp button', m.o).forEach(b => b.onclick = () => { const f = $('#fb', m.o); f.value = (f.value ? f.value + ' ' : '') + b.textContent; });
+  $('#sug', m.o).onclick = e => { e.preventDefault(); const lv = +($('input[name=lv]:checked', m.o) || {}).value; if (!lv) { toast('اختاري مستوى الإنجاز أولًا'); return; } $('#fb', m.o).value = suggestFb(a, lv); };
   $('[data-c]', m.o).onclick = m.close;
   $('#send', m.o).onclick = () => {
     const lv = +($('input[name=lv]:checked', m.o) || {}).value; if (!lv) { toast('اختاري مستوى الإنجاز أولًا'); return; }
@@ -500,7 +532,7 @@ VIEWS.teachers = pg => {
 /* ---------- ملف المعلمة ---------- */
 VIEWS.mine = pg => {
   const t = T(S.tid), list = ofT(t.id);
-  pg.innerHTML = `<div class="prof">${av(t)}<div><h2>${t.name}</h2><p>معلمة ${t.subj}</p></div><div class="pstats"><div><b>${list.length}</b><span>إنجاز</span></div><div><b>${list.filter(a => a.lv).length}</b><span>مُقيَّم</span></div><div><b>${list.filter(a => a.lv === 4).length}</b><span>متميز</span></div></div></div>
+  pg.innerHTML = `<section class="hello"><div style="display:flex;gap:14px;align-items:center">${av(t)}<div><small>${greet()}</small><h2>${t.name}</h2><p>معلمة ${t.subj}</p></div></div><blockquote>«الإنجاز يُرى حين يُوثَّق»</blockquote></section><div class="kpis"><div class="kpi">${KI('file','#1E6F68')}<b>${list.length}</b><span>إنجازاتي</span></div><div class="kpi">${KI('star','#C9A15A')}<b>${list.filter(a => a.lv).length}</b><span>مُقيَّمة</span></div><div class="kpi">${KI('crown2','#6C63B5')}<b>${list.filter(a => a.lv === 4).length}</b><span>بمستوى متميز</span></div><div class="kpi">${KI('dash','#D0745A')}<b>${avg(list) ? avg(list).toFixed(1) : '–'}</b><span>متوسط التقييم من 4</span></div></div>
    <div class="toolbar"><button class="btn br" id="add">${I.plus} إضافة إنجاز</button><button class="btn gh" id="pr">${I.print} طباعة ملف إنجازي</button></div>
    ${list.length ? `<div class="tl">${list.map(tiHTML).join('')}</div>` : '<div class="empty">لم تُضف إنجازات بعد.</div>'}`;
   $('#add').onclick = addModal; $('#pr').onclick = () => printTeacher(t.id);
@@ -508,11 +540,12 @@ VIEWS.mine = pg => {
 function addModal() {
   const m = modal('إضافة إنجاز', `<label class="fld"><span>عنوان الإنجاز</span><input id="ft" placeholder="مثال: درس تطبيقي باستراتيجية المحطات"></label>
    <div class="row2"><label class="fld"><span>التصنيف</span><select id="fc">${Object.entries(CATS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select></label><label class="fld"><span>تاريخ التنفيذ</span><input id="fd" type="date" value="${new Date().toISOString().slice(0, 10)}"></label></div>
-   <label class="fld"><span>وصف مختصر</span><textarea id="fx" placeholder="الأهداف، والخطوات، والأثر الملاحظ"></textarea></label>
+   <label class="fld"><span>وصف مختصر <button type="button" class="btn sm br" id="dr" style="margin-inline-start:8px">${I.spark.replace('width="22" height="22"','width="14" height="14"')} صياغة الوصف</button></span><textarea id="fx" placeholder="الأهداف، والخطوات، والأثر الملاحظ" style="min-height:130px"></textarea></label>
    <label class="fld"><span>الشواهد</span><div class="drop" id="dz"><b>اختاري ملفًا</b> (صور، PDF، عرض)</div><input type="file" id="ff" hidden></label>`,
     `<button class="btn gh" data-c>إلغاء</button><button class="btn br" id="ok">إرسال للمديرة</button>`);
   $('[data-c]', m.o).onclick = m.close;
   $('#dz', m.o).onclick = () => $('#ff', m.o).click();
+  $('#dr', m.o).onclick = e => { e.preventDefault(); $('#fx', m.o).value = draftDesc($('#ft', m.o).value.trim(), $('#fc', m.o).value); };
   $('#ff', m.o).onchange = e => { const f = e.target.files[0]; if (f) $('#dz', m.o).innerHTML = `<span class="att">${I.clip} ${esc(f.name)}</span>`; };
   $('#ok', m.o).onclick = () => {
     const title = $('#ft', m.o).value.trim(); if (!title) { toast('اكتبي عنوان الإنجاز'); $('#ft', m.o).focus(); return; }
@@ -526,7 +559,7 @@ function addModal() {
 /* ---------- لوحة الإدارية ---------- */
 VIEWS.adash = pg => {
   const N = [...D.N].sort((a, b) => b.at - a.at);
-  pg.innerHTML = `<div class="kpis"><div class="kpi hl"><b>${N.length}</b><span>إعلانات منشورة</span></div><div class="kpi"><b>${Math.round(N.reduce((s, n) => s + n.reads.length, 0) / (N.length * D.T.length) * 100)}%</b><span>متوسط نسبة الاطلاع</span></div><div class="kpi"><b>${D.L.length}</b><span>دليل ونشرة ونموذج</span></div><div class="kpi"><b>${D.T.length}</b><span>معلمة في المنصة</span></div></div>
+  pg.innerHTML = `${hello(ADM.name, 'تابعي الاطلاع على الإعلانات، وانشري الجديد من الأدلة والنماذج.')}<div class="kpis"><div class="kpi">${KI('mega','#C9A15A')}<b>${N.length}</b><span>إعلانات منشورة</span></div><div class="kpi">${KI('users','#1E6F68')}<b>${Math.round(N.reduce((s, n) => s + n.reads.length, 0) / (N.length * D.T.length) * 100)}%</b><span>متوسط نسبة الاطلاع</span></div><div class="kpi">${KI('book','#6C63B5')}<b>${D.L.length}</b><span>دليل ونشرة ونموذج</span></div><div class="kpi">${KI('teach2','#D0745A')}<b>${D.T.length}</b><span>معلمة في المنصة</span></div></div>
    <div class="cols"><div class="card"><h3>متابعة الاطلاع على الإعلانات<a class="x lnk" href="#ann">إدارة الإعلانات</a></h3>${N.map(n => `<div class="q" style="grid-template-columns:1fr auto"><div><b>${esc(n.t)}</b><small>${ago(n.at)}</small></div><div class="rd"><i><span style="width:${n.reads.length / D.T.length * 100}%"></span></i><span>${n.reads.length}/${D.T.length}</span></div></div>`).join('')}</div>
    <div class="grid"><div class="card"><h3>إجراءات سريعة</h3><div style="display:flex;flex-direction:column;gap:8px"><button class="btn br" id="na">${I.plus} إعلان أو تعميم جديد</button><button class="btn gh" id="nl">${I.plus} رفع دليل أو نشرة أو نموذج</button></div></div>
    <div class="card"><h3>${I.cal.replace('<svg', '<svg width="18" height="18"')} المواعيد القادمة</h3><div class="evs">${D.EV.map(e => { const p = hij(Date.now() + e.d * 864e5).split(' '); return `<div class="ev"><div class="d"><b>${p[0]}</b><small>${p.slice(1).join(' ')}</small></div><div><b>${e.t}</b><br><small>${e.s}</small></div></div>`; }).join('')}</div></div></div></div>`;
@@ -608,33 +641,87 @@ function printSchool() {
   setTimeout(() => print(), 50);
 }
 
-/* ---------- المرشد ---------- */
+/* ---------- المرشد الذكي ---------- */
+const norm = t => t.replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+const has = (t, re) => new RegExp(re).test(t);
+const first = n => n.split(' ')[0];
+const IDEAS = {
+  'اللغة العربية': ['نادي القراءة الشهري مع سجل قراءة لكل طالبة', 'مسابقة الخطابة والإلقاء على مستوى الفصل', 'مجلة صفية تكتبها الطالبات'],
+  'الرياضيات': ['ركن الألغاز الرياضية الأسبوعي', 'تأهيل طالبات لمسابقة أولمبياد الرياضيات', 'مشروع «الرياضيات في حياتنا» بصور من البيئة'],
+  'العلوم': ['معرض التجارب العلمية البسيطة', 'نادي العلوم بعد اليوم الدراسي', 'مشروع بحثي قصير عن ترشيد استهلاك الماء'],
+  'اللغة الإنجليزية': ['English Corner للمحادثة الأسبوعية', 'مسابقة التهجئة Spelling Bee', 'قصص قصيرة تكتبها الطالبات بالإنجليزية'],
+  'الدراسات الإسلامية': ['مسابقة حفظ وتلاوة', 'بطاقات قيم يومية تصممها الطالبات', 'حملة عن بر الوالدين'],
+  'الدراسات الاجتماعية': ['خريطة تفاعلية لمعالم المملكة', 'زيارة افتراضية لمتحف وطني', 'ركن اليوم الوطني'],
+  'المهارات الرقمية': ['نادي البرمجة بالمحاكاة', 'حملة توعوية بالأمن الرقمي', 'تصميم الطالبات لعروض تعليمية قصيرة'],
+  'التربية الفنية': ['معرض أعمال الطالبات', 'جدارية جماعية في ممر المدرسة', 'ورشة إعادة التدوير الفني'],
+  'التربية البدنية': ['دوري رياضي بين الفصول', 'حملة «خطوة صحية» للمشي اليومي', 'يوم اللياقة المدرسي'],
+  _: ['درس تطبيقي بإحدى استراتيجيات التعلم النشط', 'تبادل زيارة صفية مع زميلة التخصص', 'تقديم ورشة قصيرة للزميلات في مجال تتقنينه']
+};
+function suggestFb(a, lv) {
+  const c = CATS[a.cat][0], open = { 4: `${c} متميزة، وأثرها واضح على الطالبات.`, 3: `${c} جيدة التنفيذ والتوثيق.`, 2: `${c} تحقق المطلوب.`, 1: `شكرًا لجهدكِ في هذه ${c === 'درس تطبيقي' ? 'الحصة' : 'المشاركة'}.` }[lv];
+  const next = { 4: 'نقترح عرضها على الزميلات لتعميم الفائدة.', 3: 'يُستحسن إضافة مؤشر يبيّن الأثر، كنتائج قبلية وبعدية.', 2: 'نأمل إرفاق شواهد أكثر، كصور التنفيذ وأعمال الطالبات.', 1: 'نأمل استكمال الشواهد ووصف الخطوات، ويسعدنا مناقشتها معكِ.' }[lv];
+  return `${open} ${next}`;
+}
+function draftDesc(title, cat) {
+  const c = CATS[cat] ? CATS[cat][0] : 'الإنجاز';
+  return `الهدف: ${title ? 'تنفيذ «' + title + '»' : 'تحسين تعلم الطالبات'} بما يدعم أهداف المادة.\nالفئة المستهدفة: طالبات الصف (يُحدَّد العدد).\nخطوات التنفيذ: (التخطيط، ثم التنفيذ، ثم المتابعة).\nالشواهد: صور التنفيذ، ونماذج من أعمال الطالبات${cat === 'trn' ? '، وشهادة الحضور' : ''}.\nالأثر الملاحظ: (اكتبي مؤشرًا واحدًا على الأقل، مثل تحسن الدرجات أو المشاركة).`;
+}
+function brain(raw) {
+  const q = norm(raw), R = S.role, list = arr => arr.map(x => `• ${x}`).join('<br>');
+  const tByName = D.T.find(t => q.includes(norm(t.name)) || q.includes(norm(first(t.name))));
+  const lastAnn = [...D.N].sort((a, b) => b.at - a.at)[0];
+  if (R === 'p') {
+    if (tByName) { const l = ofT(tByName.id); return `<b>${tByName.name}</b>، معلمة ${tByName.subj}:<br>عدد الإنجازات: ${l.length}، المُقيَّم منها: ${l.filter(a => a.lv).length}، وبانتظار التقييم: ${l.filter(a => !a.lv).length}.${avg(l) ? `<br>متوسط التقييم ${avg(l).toFixed(1)} من 4.` : ''}${l[0] ? `<br>آخر إنجاز: «${esc(l[0].title)}» ${ago(l[0].at)}.` : ''}`; }
+    if (has(q, 'ملخص|اليوم|الوضع|عام')) { const pend = D.A.filter(a => !a.lv).sort((a, b) => a.at - b.at), none = D.T.filter(t => !ofT(t.id).length); return `ملخص اليوم:<br>• بانتظار تقييمكِ ${pend.length} إنجازات${pend[0] ? `، أقدمها من ${pend[0] ? T(pend[0].tid).name : ''} ${ago(pend[0].at)}` : ''}.<br>• لم ترفع ${none.length} من المعلمات إنجازًا بعد.<br>• آخر إعلان اطّلعت عليه ${lastAnn.reads.length} من ${D.T.length}.<br><a href="#review">الانتقال إلى التقييم</a>`; }
+    if (has(q, 'لم|ما رفع|بدون|ناقص')) { const none = D.T.filter(t => !ofT(t.id).length); return none.length ? `لم يرفعن إنجازًا بعد:<br>${list(none.map(t => `${t.name}، ${t.subj}`))}<br>يمكنكِ تذكيرهن من <a href="#dash">لوحة المتابعة</a>.` : 'رفعت جميع المعلمات إنجازات.'; }
+    if (has(q, 'اكثر|اعلي|افضل|متميز|ترتيب')) { const top = [...D.T].sort((a, b) => ofT(b.id).length - ofT(a.id).length || avg(ofT(b.id)) - avg(ofT(a.id))).slice(0, 3); return `الأكثر إنجازًا:<br>${list(top.map(t => `${t.name}: ${ofT(t.id).length} إنجازات، المتوسط ${avg(ofT(t.id)) ? avg(ofT(t.id)).toFixed(1) : '–'}`))}`; }
+    if (has(q, 'انتظار|متاخر|اقدم|تقييم')) { const pend = D.A.filter(a => !a.lv).sort((a, b) => a.at - b.at); if (has(q, 'كيف')) return 'من <a href="#review">بانتظار التقييم</a> اضغطي «تقييم»، واختاري المستوى، واكتبي ملاحظتكِ أو اضغطي «اقتراح ملاحظة» ليصوغها المرشد، ثم «حفظ التقييم».'; return pend.length ? `بانتظار التقييم ${pend.length}، الأقدم أولًا:<br>${list(pend.slice(0, 4).map(a => `${esc(a.title)}، ${T(a.tid).name} (${ago(a.at)})`))}<br><a href="#review">ابدئي التقييم</a>` : 'لا يوجد ما ينتظر التقييم.'; }
+    if (has(q, 'اعلان|اطلاع|اطلع')) return `آخر إعلان «${esc(lastAnn.t)}»: اطّلعت ${lastAnn.reads.length} من ${D.T.length}.${lastAnn.reads.length < D.T.length ? ` لم تطّلع ${D.T.length - lastAnn.reads.length} معلمات، ويمكنكِ تذكيرهن من <a href="#ann">الإعلانات</a>.` : ''}`;
+    const sub = [...new Set(D.T.map(t => t.subj))].find(x => q.includes(norm(x)));
+    if (sub) { const ts = D.T.filter(t => t.subj === sub), as = ts.flatMap(t => ofT(t.id)); return `قسم ${sub}: عدد المعلمات ${ts.length}، وعدد الإنجازات ${as.length}، ومتوسط التقييم ${avg(as) ? avg(as).toFixed(1) : '–'} من 4.`; }
+    if (has(q, 'تقرير|طباع')) return 'من <a href="#dash">لوحة المتابعة</a> اضغطي «تقرير متابعة المعلمات» لطباعته أو حفظه PDF.';
+  }
+  if (R === 't') {
+    const me_ = T(S.tid), l = ofT(S.tid);
+    if (has(q, 'فكر|افكار|اقترح')) return `أفكار مناسبة لمعلمة ${me_.subj}:<br>${list(IDEAS[me_.subj] || IDEAS._)}<br>وأفكار عامة:<br>${list(IDEAS._.slice(0, 2))}`;
+    if (has(q, 'صياغ|اكتب|وصف')) { const title = raw.replace(/.*?(وصف|صياغة|اكتبي|اكتب)\s*(ل|لـ|عن)?\s*/, '').trim(); return title.length > 3 ? `مسودة وصف لـ«${esc(title)}»:<br><span style="white-space:pre-line">${esc(draftDesc(title, 'ini'))}</span><br>عدّليها بما يناسب، أو استعملي زر «صياغة الوصف» في نافذة إضافة الإنجاز.` : 'اكتبي عنوان الإنجاز بعد طلبكِ، مثل: «صياغة وصف لمبادرة نادي القراءة».'; }
+    if (has(q, 'اخر تقييم|تقييمي|ملاحظ|قيمت')) { const r = l.filter(a => a.lv).sort((a, b) => b.rt - a.rt)[0]; return r ? `آخر تقييم: «${esc(r.title)}»، المستوى <b>${LV[r.lv][0]}</b> ${ago(r.rt)}.${r.fb ? `<br>ملاحظة المديرة: ${esc(r.fb)}` : ''}` : 'لم يُقيَّم أي إنجاز لكِ بعد.'; }
+    if (has(q, 'ملخص|كم|عدد|انجازاتي')) return `عدد إنجازاتكِ ${l.length}: المُقيَّمة ${l.filter(a => a.lv).length}، وبانتظار التقييم ${l.filter(a => !a.lv).length}${l.filter(a => a.lv === 4).length ? `، منها ${l.filter(a => a.lv === 4).length} بمستوى متميز` : ''}.${avg(l) ? ` متوسطكِ ${avg(l).toFixed(1)} من 4.` : ''}`;
+    if (has(q, 'اعلان')) { const un = D.N.filter(n => !n.reads.includes(S.tid)); return un.length ? `لديكِ ${un.length} إعلانات لم تطّلعي عليها:<br>${list(un.map(n => esc(n.t)))}<br><a href="#ann">الإعلانات</a>` : 'اطّلعتِ على جميع الإعلانات.'; }
+  }
+  if (R === 'a') {
+    if (has(q, 'اكتب|مسوده|صيغ')) { const topic = raw.replace(/.*?(عن|بخصوص|بشأن)\s*/, '').trim(), t = topic && topic !== raw ? topic : 'موعد الاجتماع'; return `مسودة إعلان:<br><b>بشأن ${esc(t)}</b><br>نفيدكن بأن (اكتبي التفاصيل: الموعد والمكان والمطلوب). نأمل الاطلاع والالتزام، شاكرين تعاونكن.<br>انسخيها إلى «إعلان جديد» في <a href="#ann">الإعلانات</a>.`; }
+    if (has(q, 'لم|اطلاع|اطلع|نسبه')) { const miss = D.T.filter(t => !lastAnn.reads.includes(t.id)); return `آخر إعلان «${esc(lastAnn.t)}»: اطّلعت ${lastAnn.reads.length} من ${D.T.length}.${miss.length ? `<br>لم تطّلع:<br>${list(miss.slice(0, 10).map(t => t.name))}${miss.length > 10 ? `<br>وغيرهن ${miss.length - 10}.` : ''}` : ''}`; }
+  }
+  const hit = (GQ[R] || []).find(x => has(q, norm(x[2])));
+  if (hit) return hit[1];
+  return 'لم أفهم السؤال تمامًا. جرّبي إحدى الأسئلة المقترحة، أو اسأليني بكلمات أخرى.';
+}
 const GQ = {
-  t: [['كيف أرفع إنجازًا؟', 'من <a href="#mine">ملف إنجازي</a> اضغطي «إضافة إنجاز»، واكتبي العنوان والتصنيف والتاريخ، وأرفقي الشواهد، ثم «إرسال للمديرة»، فيصلها تنبيه.', 'رفع|اضيف|أضيف|إضافة|ارفع|انجاز|إنجاز'],
-    ['متى يصلني التقييم؟', 'حين تقيّم المديرة إنجازكِ يصلكِ تنبيه في المنصة وعلى بريدكِ وجوالكِ، وتظهر ملاحظاتها أسفل الإنجاز في ملفكِ.', 'تقييم|يصل|متى|ملاحظ|ملاحظات'],
-    ['كيف أطبع ملف إنجازي؟', 'من <a href="#mine">ملف إنجازي</a> اضغطي «طباعة ملف إنجازي»، واختاري «حفظ PDF» من نافذة الطباعة إن أردتِ نسخة إلكترونية.', 'طباعة|اطبع|pdf|ملف'],
-    ['أين أجد النشرات والنماذج؟', 'في قسم <a href="#lib">الأدلة والنشرات</a>، وفيه تبويبات للأدلة والنشرات والنماذج والتعاميم، مع بحث سريع.', 'نشر|نموذج|نماذج|دليل|أدلة|تعميم'],
-    ['ما الشواهد المناسبة؟', 'صور التنفيذ، والخطة، وقائمة المشاركات، والشهادات، ونماذج من أعمال الطالبات، ومؤشرات الأثر إن وُجدت. وفي المكتبة «دليل إعداد ملف الإنجاز الرقمي».', 'شاهد|شواهد|ارفق|أرفق|صور'],
-    ['ما معنى «اطّلعت»؟', 'زر في كل إعلان، تضغطينه بعد القراءة فتعرف الإدارة أنكِ اطّلعتِ عليه.', 'اطلع|اطّلع|إعلان|اعلان']],
-  p: [['كيف أقيّم إنجازًا؟', 'من <a href="#review">بانتظار التقييم</a> اضغطي «تقييم»، واختاري المستوى، واكتبي ملاحظاتكِ، ثم «حفظ التقييم». يصل التنبيه إلى المعلمة في المنصة وعلى بريدها وجوالها.', 'قيم|قيّم|تقييم|ملاحظات'],
-    ['من لم ترفع إنجازًا؟', 'في <a href="#dash">لوحة المتابعة</a> تظهر المعلمات بلا إنجازات بلون مميز في خريطة المعلمات، ومعها زر «تذكير من لم يرفعن إنجازًا».', 'لم ترفع|لم يرفع|بدون|تذكير'],
-    ['كيف أطبع تقرير المتابعة؟', 'من <a href="#dash">لوحة المتابعة</a> اضغطي «تقرير متابعة المعلمات»، وهو جدول بإنجازات كل معلمة وتقييماتها.', 'تقرير|طباعة|اطبع'],
-    ['من اطّلعت على الإعلان؟', 'في <a href="#ann">الإعلانات</a> يظهر تحت كل إعلان عدد من اطّلعت، وزر «من لم تطّلع؟» لإرسال تذكير.', 'اطلع|اطّلع|إعلان|اعلان'],
-    ['كيف أرى ملف معلمة؟', 'من <a href="#teachers">المعلمات</a> اختاري المعلمة لعرض ملفها كاملًا وطباعته.', 'ملف|معلمة|عرض']],
-  a: [['كيف أنشر إعلانًا؟', 'من <a href="#ann">الإعلانات</a> اضغطي «إعلان جديد»، واختاري الأولوية. يصل التنبيه إلى جميع المعلمات، وتتابعين نسبة الاطلاع.', 'نشر|إعلان|اعلان|تعميم'],
-    ['كيف أرفع دليلًا أو نموذجًا؟', 'من <a href="#lib">الأدلة والنشرات</a> اضغطي «رفع ملف» واختاري القسم. تُشعَر المعلمات بالإضافة الجديدة.', 'رفع|دليل|نموذج|نشرة'],
-    ['كيف أذكّر من لم تطّلع؟', 'تحت كل إعلان زر «من لم تطّلع؟»، ومنه «إرسال تذكير».', 'تذكير|اطلع|اطّلع']]
+  t: [['كيف أرفع إنجازًا؟', 'من <a href="#mine">ملف إنجازي</a> اضغطي «إضافة إنجاز»، واكتبي العنوان والتصنيف، ثم «إرسال للمديرة».', 'رفع|اضيف|اضافه|ارفع'],
+    ['كيف أطبع ملف إنجازي؟', 'من <a href="#mine">ملف إنجازي</a> اضغطي «طباعة ملف إنجازي»، واختاري «حفظ PDF» إن أردتِ نسخة إلكترونية.', 'طباع|اطبع|pdf'],
+    ['أين النشرات والنماذج؟', 'في <a href="#lib">الأدلة والنشرات</a>، وفيها بحث وتبويبات.', 'نشر|نموذج|نماذج|دليل|ادله|تعميم'],
+    ['ما الشواهد المناسبة؟', 'صور التنفيذ، والخطة، وقائمة المشاركات، والشهادات، ونماذج من أعمال الطالبات، ومؤشر للأثر إن وُجد.', 'شاهد|شواهد|ارفق|صور']],
+  p: [['كيف أرى ملف معلمة؟', 'اكتبي اسم المعلمة هنا فأعطيكِ ملخصها، أو افتحي <a href="#teachers">المعلمات</a>.', 'ملف|معلمه']],
+  a: [['كيف أرفع دليلًا أو نموذجًا؟', 'من <a href="#lib">الأدلة والنشرات</a> اضغطي «رفع ملف» واختاري القسم.', 'رفع|دليل|نموذج|نشره'],
+    ['كيف أنشر إعلانًا؟', 'من <a href="#ann">الإعلانات</a> اضغطي «إعلان جديد» واختاري الأولوية.', 'نشر|اعلان']]
+};
+const CHIPS = {
+  p: ['ملخص اليوم', 'من لم ترفع إنجازًا؟', 'الأكثر إنجازًا', 'ما ينتظر التقييم', 'اطّلاع آخر إعلان'],
+  t: ['ملخص إنجازاتي', 'اقترحي أفكار إنجازات', 'آخر تقييم لي', 'صياغة وصف لمبادرة نادي القراءة', 'كيف أطبع ملف إنجازي؟'],
+  a: ['من لم تطّلع على آخر إعلان؟', 'اكتبي مسودة إعلان عن اجتماع المعلمات', 'كيف أرفع دليلًا أو نموذجًا؟']
 };
 function guide() {
   const old = $('.gp'); if (old) { old.remove(); return; }
-  const Q = GQ[S.role], p = document.createElement('div'); p.className = 'gp';
-  const hi = 'مرحبًا، اختاري سؤالًا أو اكتبي سؤالكِ.';
-  p.innerHTML = `<div class="gp-h"><span class="gm">${I.guide}</span><div><b>مرشد بصمة</b><small>أسئلة عن استخدام المنصة</small></div><button class="x" aria-label="إغلاق">×</button></div><div class="gp-b" id="gb"><div class="msg b">${hi}</div></div><div class="gp-c">${Q.map((q, i) => `<button data-i="${i}">${q[0]}</button>`).join('')}</div><form class="gp-f"><input placeholder="اكتبي سؤالكِ" aria-label="سؤال"><button class="btn sm">إرسال</button></form>`;
+  const p = document.createElement('div'); p.className = 'gp';
+  const nm = S.role === 't' ? ' ' + first(T(S.tid).name) : '';
+  p.innerHTML = `<div class="gp-h"><span class="gm">${I.spark}</span><div><b>المرشد الذكي</b><small>يقرأ بيانات المنصة ويجيبكِ</small></div><button class="x" aria-label="إغلاق">×</button></div><div class="gp-b" id="gb"><div class="msg b">مرحبًا${nm}. اسأليني عن الإنجازات والتقييمات والإعلانات${S.role === 'p' ? '، أو اكتبي اسم معلمة لأعرض ملخصها' : S.role === 't' ? '، أو اطلبي أفكارًا وصياغة وصف' : '، أو اطلبي مسودة إعلان'}.</div></div><div class="gp-c">${CHIPS[S.role].map(c => `<button>${c}</button>`).join('')}</div><form class="gp-f"><input placeholder="اكتبي سؤالكِ" aria-label="سؤال"><button class="btn sm">إرسال</button></form>`;
   document.body.appendChild(p);
-  const say = (u, b) => { const gb = $('#gb', p); gb.insertAdjacentHTML('beforeend', `<div class="msg u">${esc(u)}</div>`); setTimeout(() => { gb.insertAdjacentHTML('beforeend', `<div class="msg b">${b}</div>`); gb.scrollTop = 1e6; $$('a', gb).forEach(a => a.onclick = () => p.remove()); }, 350); gb.scrollTop = 1e6; };
+  const gb = $('#gb', p);
+  const ask = u => { gb.insertAdjacentHTML('beforeend', `<div class="msg u">${esc(u)}</div><div class="msg b typing"><i></i><i></i><i></i></div>`); gb.scrollTop = 1e6; setTimeout(() => { const t = $('.typing', gb); t.classList.remove('typing'); t.innerHTML = brain(u); gb.scrollTop = 1e6; $$('a', t).forEach(a => a.onclick = () => p.remove()); }, 650); };
   $('.x', p).onclick = () => p.remove();
-  $$('.gp-c button', p).forEach(b => b.onclick = () => say(Q[+b.dataset.i][0], Q[+b.dataset.i][1]));
-  $('form', p).onsubmit = e => { e.preventDefault(); const v = $('input', p).value.trim(); if (!v) return; $('input', p).value = ''; const hit = Q.find(q => new RegExp(q[2]).test(v)); say(v, hit ? hit[1] : 'لم أجد إجابة محددة. جرّبي أحد الأسئلة المقترحة، أو تواصلي مع الإدارة.'); };
+  $$('.gp-c button', p).forEach(b => b.onclick = () => ask(b.textContent));
+  $('form', p).onsubmit = e => { e.preventDefault(); const v = $('input', p).value.trim(); if (!v) return; $('input', p).value = ''; ask(v); };
 }
 
 render();
